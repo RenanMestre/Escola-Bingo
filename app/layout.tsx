@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "E.M. Carolina Moreira da Silva - Página Inicial",
-  description: "Página inicial da Escola Municipal Carolina de Jesus",
+  description: "Página inicial da Escola Municipal Carolina Moreira da Silva",
 };
 
 export default function RootLayout({
