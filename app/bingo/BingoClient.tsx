@@ -17,6 +17,7 @@ import Image from "next/image";
 import Clock from "../components/Clock";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
+import WelcomeModal from "../components/WelcomeModal";
 
 const GlobalStyles = () => (
   <style dangerouslySetInnerHTML={{__html: `
@@ -164,10 +165,23 @@ const App = () => {
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
 
+  const [showWelcome, setShowWelcome] = useState(true); 
+
   // Relógio
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+  const seen = localStorage.getItem("welcome_seen");
+
+  if (!seen) {
+      setShowWelcome(true);
+      localStorage.setItem("welcome_seen", "true");
+    } else {
+      setShowWelcome(false);
+    }
   }, []);
 
   // Load from LocalStorage on mount
@@ -218,6 +232,10 @@ const App = () => {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 font-sans selection:bg-yellow-500 selection:text-slate-900">
       <GlobalStyles />
+      <WelcomeModal
+        isOpen={showWelcome}
+        onClose={() => setShowWelcome(false)}
+      />
       <ConfirmModal 
         isOpen={isResetModalOpen}
         onClose={() => setIsResetModalOpen(false)}
@@ -461,8 +479,8 @@ const App = () => {
             <span className="font-poppins font-bold text-white text-lg tracking-wide">E.M. Carolina Moreira da Silva</span>
           </div>
           <div className="text-slate-400 text-sm font-medium text-center md:text-right">
-            <p>© {new Date().getFullYear()} - Sistema de Bingo Beneficente.</p>
-            <p className="mt-1">Desenvolvido e mantido pela <a href="https://scripthadder.com.br" className="text-yellow-500 hover:underline">ScriptHadder</a>.</p>
+            <p>© {new Date().getFullYear()} - Sistema de Bingo.</p>
+            <p className="mt-1">Desenvolvido pela <a href="https://scripthadder.com.br" className="text-yellow-500 hover:underline">ScriptHadder</a>.</p>
           </div>
         </div>
       </footer>
